@@ -6,6 +6,7 @@ int
 main(int argc, char *argv[])
 {
     printf("ping\n");
+    printf("sem: %d\n", sem_init());
     exit(0);
 }
 
