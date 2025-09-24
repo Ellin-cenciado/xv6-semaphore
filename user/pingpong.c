@@ -5,7 +5,15 @@
 int
 main(int argc, char *argv[])
 {
+    if (argc != 2)
+    {
+        fprintf(2, "ERROR: ussage: pingpong <int>\n");
+        exit(1);
+    }
+
+    int n = atoi(argv[1]);
     printf("ping\n");
+    printf("n: %d\n", n);
     printf("sem: %d\n", sem_init());
     exit(0);
 }
