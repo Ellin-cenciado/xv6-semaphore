@@ -29,5 +29,5 @@ sys_sem_open(void)
     sem_arr[id].value = value;
     printf("sem id: %d - sem value: %d\n", id, sem_arr[id].value);
 
-    return id;
+    return 1;
 }

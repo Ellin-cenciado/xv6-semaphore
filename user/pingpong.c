@@ -19,8 +19,14 @@ main(int argc, char *argv[])
         exit(1);
     }
 
+    // open a semaphore for 'ping' and open a semaphore for 'pong'
+    if (sem_open(0, 1) == 0 || sem_open(1, 0) == 0)
+    {
+        fprintf(2, "ERROR: sem_open error\n");
+        exit(1);
+    }
+
     printf("ping\n");
-    printf("sem: %d\n", sem_open(n, 1));
     exit(0);
 }
 
