@@ -9,5 +9,7 @@
 uint64
 sys_sem_init(void)
 {
-    return 0;
+    int n;
+    argint(0, &n);
+    return n;
 }
