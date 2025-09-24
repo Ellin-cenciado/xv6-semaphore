@@ -20,7 +20,7 @@ main(int argc, char *argv[])
     }
 
     printf("ping\n");
-    printf("sem: %d\n", sem_init(n));
+    printf("sem: %d\n", sem_open(n, 1));
     exit(0);
 }
 

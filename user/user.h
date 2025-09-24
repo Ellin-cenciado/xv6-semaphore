@@ -22,7 +22,7 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
-int sem_init(int);
+int sem_open(int, int);
 
 // ulib.c
 int stat(const char*, struct stat*);
