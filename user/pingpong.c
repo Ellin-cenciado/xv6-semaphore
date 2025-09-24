@@ -12,6 +12,13 @@ main(int argc, char *argv[])
     }
 
     int n = atoi(argv[1]);
+    if (n < 1)
+    {
+        fprintf(2, "ERROR: the number of rounds must be greater than "
+                "or equal to 1\n");
+        exit(1);
+    }
+
     printf("ping\n");
     printf("n: %d\n", n);
     printf("sem: %d\n", sem_init());
