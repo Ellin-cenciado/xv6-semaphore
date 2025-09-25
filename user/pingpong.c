@@ -19,14 +19,68 @@ main(int argc, char *argv[])
         exit(1);
     }
 
-    // open a semaphore for 'ping' and open a semaphore for 'pong'
+    // open semaphores
     if (sem_open(0, 1) == 0 || sem_open(1, 0) == 0)
     {
-        fprintf(2, "ERROR: sem_open error\n");
+        fprintf(2, "ERROR: sem_open failed\n");
         exit(1);
     }
 
-    printf("ping\n");
+    int pid = fork();
+    if (pid < 0)
+    {
+        fprintf(2, "ERROR: fork failed\n");
+        exit(1);
+    }
+
+    if (pid == 0)
+    {
+        for (unsigned int i = 0; i < n; ++i)
+        {
+            if (sem_down(0) == 0)
+            {
+                fprintf(2, "ERROR: sem_down failed\n");
+                exit(1);
+            }
+
+            printf("ping\n");
+
+            if (sem_up(1) == 0)
+            {
+                fprintf(2, "ERROR: sem_up failed\n");
+            }
+        }
+
+        exit(0);
+    }
+    else
+    {
+        for (unsigned int i = 0; i < n; ++i)
+        {
+            if (sem_down(1) == 0)
+            {
+                fprintf(2, "ERROR: sem_down failed\n");
+                exit(1);
+            }
+
+            printf("      pong\n");
+
+            if (sem_up(0) == 0)
+            {
+                fprintf(2, "ERROR: sem_up failed\n");
+                exit(1);
+            }
+        }
+
+        wait(0);
+    }
+
+    if (sem_close(0) == 0 || sem_close(1) == 0)
+    {
+        fprintf(2, "ERROR: sem_close failed\n");
+        exit(1);
+    }
+
     exit(0);
 }
 
