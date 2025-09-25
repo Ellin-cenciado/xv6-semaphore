@@ -31,3 +31,32 @@ sys_sem_open(void)
 
     return 1;
 }
+
+uint64
+sys_sem_close(void)
+{
+    //
+    // COMPLETAR
+    //
+    return 1;
+}
+
+uint64
+sys_sem_up(void)
+{
+    //
+    // COMPLETAR
+    //
+    return 1;
+}
+
+uint64
+sys_sem_down(void)
+{
+    //
+    // COMPLETAR
+    //
+    return 1;
+}
+
+
