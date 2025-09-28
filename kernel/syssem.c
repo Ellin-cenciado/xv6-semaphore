@@ -52,9 +52,15 @@ sys_sem_close(void)
 uint64
 sys_sem_up(void)
 {
-    //Completar
-
-
+    int id;
+    if (id < 0 || id >= MAXSEM) //If it is already closed, return error
+    {
+        return 0;
+    }
+    sem_arr[id].value ++;
+    if(sem_arr[id].value == 0){
+        wakeup(&sem_arr[id]);
+    }
     return 1;
 }
 
