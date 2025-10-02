@@ -58,12 +58,16 @@ sys_sem_close(void)
 {
     int id;
     argint(0,&id);
+    
+    acquire(&sem_arr[id].lock);
     if (id < 0 || id >= MAXSEM || sem_arr[id].in_use <= 0) //If it is already closed, return error
     {
         return 0;
     }
+
     sem_arr[id].in_use = 0;
-    
+    release(&sem_arr[id].lock);
+
     return 1;
 }
 
