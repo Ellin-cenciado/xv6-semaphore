@@ -10,7 +10,8 @@
 
 typedef struct sem_s {
     int value;
-    int in_use; // in_use>0 means in use, in_use <= 0 means its free
+    int in_use; // (in_use = 0) means free, (in_use = 1) means in use
+    struct spinlock lock;
 } sem;
 
 sem sem_arr[MAXSEM];
