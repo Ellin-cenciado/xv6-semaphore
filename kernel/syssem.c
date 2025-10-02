@@ -10,7 +10,7 @@
 
 typedef struct sem_s {
     int value;
-    int in_use; // (in_use = 0) means free, (in_use = 1) means in use
+    int in_use;             // 0 = free, 1 = open 
     struct spinlock lock;
 } sem;
 
@@ -47,7 +47,6 @@ sys_sem_open(void)
 
     sem_arr[id].value = value;
     sem_arr[id].in_use = 1;
-    printf("sem id: %d - sem value: %d\n", id, sem_arr[id].value);
 
     release(&sem_arr[id].lock);
 
@@ -57,7 +56,6 @@ sys_sem_open(void)
 uint64
 sys_sem_close(void)
 {
-    
     int id;
     argint(0,&id);
     if (id < 0 || id >= MAXSEM || sem_arr[id].in_use <= 0) //If it is already closed, return error
@@ -92,5 +90,4 @@ sys_sem_down(void)
     //
     return 1;
 }
-
 
