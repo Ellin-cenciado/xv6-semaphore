@@ -16,6 +16,17 @@ typedef struct sem_s {
 
 sem sem_arr[MAXSEM];
 
+void
+seminit(void)
+{
+    for (int id = 0; id < MAXSEM; id++)
+    {
+        sem_arr[id].value = 0;
+        sem_arr[id].in_use = 0;
+        initlock(&sem_arr[id].lock, "sem");
+    }
+}
+
 uint64
 sys_sem_open(void)
 {
