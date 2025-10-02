@@ -35,13 +35,21 @@ sys_sem_open(void)
     argint(1, &value);
 
     if (id < 0 || id >= MAXSEM || value < 0)
+        return 0;
+   
+    acquire(&sem_arr[id].lock);
+
+    if (sem_arr[id].in_use == 1)
     {
+        release(&sem_arr[id].lock);
         return 0;
     }
-    
+
     sem_arr[id].value = value;
     sem_arr[id].in_use = 1;
     printf("sem id: %d - sem value: %d\n", id, sem_arr[id].value);
+
+    release(&sem_arr[id].lock);
 
     return 1;
 }
