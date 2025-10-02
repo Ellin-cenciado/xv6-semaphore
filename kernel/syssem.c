@@ -71,6 +71,7 @@ uint64
 sys_sem_up(void)
 {
     int id;
+    argint(0, &id);
     if (id < 0 || id >= MAXSEM) //If it is already closed, return error
     {
         return 0;
