@@ -69,17 +69,17 @@ uint64
 sys_sem_down(void){
     int id;
     argint(0, &id);
-    if (id<0||id>MAXSEM||sem_arr[id].in_use==1){
+    if (id<0||id>MAXSEM){
         return 0;
+    }
     acquire(&sem_arr[id].lock);
-    }
-    if (sem_arr[id].value>0){
-        sem_arr[id].value--;
-    }else{
+    if (sem_arr[id].value==0){
         sleep(&sem_arr[id],&sem_arr[id].lock);
-    release(&sem_arr[id].lock);
     }
+    sem_arr[id].value--;
+    release(&sem_arr[id].lock);
     return 1;
 }
+
 
 
