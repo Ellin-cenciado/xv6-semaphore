@@ -10,7 +10,8 @@
 
 typedef struct sem_s {
     int value;
-    int in_use; // in_use>0 means in use, in_use <= 0 means its free
+    int in_use;
+    struct spinlock lock;
 } sem;
 
 sem sem_arr[MAXSEM];
@@ -70,11 +71,14 @@ sys_sem_down(void){
     argint(0, &id);
     if (id<0||id>MAXSEM||sem_arr[id].in_use==1){
         return 0;
+    acquire(&sem_arr[id].lock);
     }
-    if (sem_arr[id].value==0){
-        sleep(&sem_arr[id],&sem_arr[id]);
+    if (sem_arr[id].value>0){
+        sem_arr[id].value--;
+    }else{
+        sleep(&sem_arr[id],&sem_arr[id].lock);
+    release(&sem_arr[id].lock);
     }
-    sem_arr[id].value--;
     return 1;
 }
 
