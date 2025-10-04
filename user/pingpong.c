@@ -26,6 +26,27 @@ get_sem(int value)
   return id;
 }
 
+void
+play_rounds(int my_turn, int next_turn, const char * message, int rounds)
+{
+    for (int i = 0; i < rounds; ++i)
+    {
+        if (sem_down(my_turn) == 0)
+        {
+            fprintf(2, "ERROR: sem_down failed\n");
+            exit(1);
+        }
+
+        printf("%s\n", message);
+
+        if (sem_up(next_turn) == 0)
+        {
+            fprintf(2, "ERROR: sem_up failed\n");
+            exit(1);
+        }
+    }
+}
+
 int
 main(int argc, char *argv[])
 {
