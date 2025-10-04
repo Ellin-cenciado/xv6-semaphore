@@ -4,7 +4,7 @@
 
 #define MAXSEM 128
 
-int
+static int
 get_sem(int value)
 {
   if (value < 0)
@@ -26,7 +26,7 @@ get_sem(int value)
   return id;
 }
 
-void
+static void
 play_rounds(int my_turn, int next_turn, const char * message, int rounds)
 {
     for (int i = 0; i < rounds; ++i)
@@ -47,6 +47,37 @@ play_rounds(int my_turn, int next_turn, const char * message, int rounds)
     }
 }
 
+void
+pingpong(int rounds)
+{
+  int ping_sem = get_sem(1);
+  int pong_sem = get_sem(0);
+
+  int pid = fork();
+  if (pid < 0)
+  {
+    fprintf(2, "ERROR: fork failed\n");
+    exit(1);
+  }
+
+  if (pid == 0)
+  {
+    play_rounds(ping_sem, pong_sem, "ping", rounds);
+    exit(0);
+  }
+  else
+  {
+    play_rounds(pong_sem, ping_sem, "      pong", rounds);
+    wait(0);
+  }
+
+  if ((sem_close(ping_sem) == 0) || (sem_close(pong_sem) == 0))
+  {
+    fprintf(2, "ERROR: sem_close failed\n");
+    exit(1);
+  }
+}
+
 int
 main(int argc, char *argv[])
 {
@@ -64,34 +95,7 @@ main(int argc, char *argv[])
         exit(1);
     }
 
-    // open semaphores
-    int ping_sem = get_sem(1);
-    int pong_sem = get_sem(0);
-
-    int pid = fork();
-    if (pid < 0)
-    {
-        fprintf(2, "ERROR: fork failed\n");
-        exit(1);
-    }
-
-    if (pid == 0)
-    {
-        play_rounds(ping_sem, pong_sem, "ping", N);
-        exit(0);
-    }
-    else
-    {
-        play_rounds(pong_sem, ping_sem, "      pong", N);
-        wait(0);
-    }
-
-    if ((sem_close(ping_sem) == 0) || (sem_close(pong_sem) == 0))
-    {
-        fprintf(2, "ERROR: sem_close failed\n");
-        exit(1);
-    }
-
+    pingpong(N);
     exit(0);
 }
 
