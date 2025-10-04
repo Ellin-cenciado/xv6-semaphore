@@ -10,7 +10,7 @@
 
 typedef struct sem_s {
     int value;
-    int in_use;             // 0 = free, 1 = open 
+    int in_use;             // 0 = free, 1 = in use
     struct spinlock lock;
 } sem;
 
