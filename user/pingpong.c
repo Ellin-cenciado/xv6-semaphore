@@ -77,44 +77,12 @@ main(int argc, char *argv[])
 
     if (pid == 0)
     {
-        for (int i = 0; i < N; ++i)
-        {
-            if (sem_down(ping_sem) == 0)
-            {
-                fprintf(2, "ERROR: sem_down failed\n");
-                exit(1);
-            }
-
-            printf("ping\n");
-
-            if (sem_up(pong_sem) == 0)
-            {
-                fprintf(2, "ERROR: sem_up failed\n");
-                exit(1);
-            }
-        }
-
+        play_rounds(ping_sem, pong_sem, "ping", N);
         exit(0);
     }
     else
     {
-        for (int i = 0; i < N; ++i)
-        {
-            if (sem_down(pong_sem) == 0)
-            {
-                fprintf(2, "ERROR: sem_down failed\n");
-                exit(1);
-            }
-
-            printf("      pong\n");
-
-            if (sem_up(ping_sem) == 0)
-            {
-                fprintf(2, "ERROR: sem_up failed\n");
-                exit(1);
-            }
-        }
-
+        play_rounds(pong_sem, ping_sem, "      pong", N);
         wait(0);
     }
 
