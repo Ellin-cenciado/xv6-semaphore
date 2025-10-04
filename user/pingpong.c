@@ -2,6 +2,30 @@
 #include "kernel/stat.h"
 #include "user/user.h"
 
+#define MAXSEM 128
+
+int
+get_sem(int value)
+{
+  if (value < 0)
+  {
+    fprintf(2, "ERROR: sem value cannot be negative\n");
+    exit(1);
+  }
+
+  int id = 0;
+  while (id < MAXSEM && (sem_open(id, value) == 0))
+    id++;
+
+  if (id == MAXSEM)
+  {
+    fprintf(2, "ERROR: no available sem slots\n");
+    exit(1);
+  }
+
+  return id;
+}
+
 int
 main(int argc, char *argv[])
 {
