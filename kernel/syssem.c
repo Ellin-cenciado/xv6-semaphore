@@ -81,10 +81,15 @@ sys_sem_up(void)
     {
         return 0;
     }
-    sem_arr[id].value ++;
-    if(sem_arr[id].value == 0){
+
+    acquire(&sem_arr[id].lock);
+
+    sem_arr[id].value++;
+    if(sem_arr[id].value == 1){
         wakeup(&sem_arr[id]);
     }
+
+    release(&sem_arr[id].lock);
     return 1;
 }
 
