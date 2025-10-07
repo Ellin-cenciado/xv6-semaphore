@@ -62,6 +62,7 @@ sys_sem_close(void)
     acquire(&sem_arr[id].lock);
     if (id < 0 || id >= MAXSEM || sem_arr[id].in_use <= 0) //If it is already closed, return error
     {
+        release(&sem_arr[id].lock);
         return 0;
     }
 
