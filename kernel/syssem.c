@@ -77,12 +77,19 @@ sys_sem_up(void)
 {
     int id;
     argint(0, &id);
-    if (id < 0 || id >= MAXSEM) //If it is already closed, return error
+
+    if (id < 0 || id >= MAXSEM) 
     {
         return 0;
     }
 
     acquire(&sem_arr[id].lock);
+
+    if (sem_arr[id].in_use == 0)
+    {
+        release(&sem_arr[id].lock);
+        return 0;
+    }
 
     sem_arr[id].value++;
     if(sem_arr[id].value == 1){
